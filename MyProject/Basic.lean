@@ -32,3 +32,32 @@ theorem myRev_myRev {α : Type} (xs : List α) :
     simp[myRev]
     rw[myRev_append,ih]
     simp[myRev]
+
+def myMap {α β : Type} (f : α → β) : List α → List β
+  | [] => []
+  | x :: xs => f x :: myMap f xs
+
+#eval myMap (fun x => x * 2) [1, 2, 3]
+
+theorem myMap_append {α β : Type} (f : α → β) (xs ys : List α) :
+    myMap f (xs ++ ys) = myMap f xs ++ myMap f ys := by
+    induction xs with
+    | nil =>
+      rw[List.nil_append,List.self_eq_append_left]
+      unfold myMap
+      rfl
+    | cons x xs ih =>
+      simp only [List.cons_append, myMap, List.cons.injEq, true_and]
+      exact ih
+
+
+
+theorem myMap_myRev {α β : Type} (f : α → β) (xs : List α) :
+    myMap f (myRev xs) = myRev (myMap f xs) := by
+    induction xs with
+    | nil => simp only [myRev, myMap]
+    | cons x xs ih=>
+      simp only [myRev, myMap]
+      rw[←ih]
+      simp only [myMap_append, List.append_cancel_left_eq]
+      simp only [myMap]
