@@ -15,28 +15,20 @@ theorem myRev_append {α : Type} (xs ys : List α) :
     myRev (xs ++ ys) = myRev ys ++ myRev xs := by
     induction xs with
     | nil =>
-      simp
-      unfold myRev
-      rfl
+      simp[myRev]
     | cons x xs ih=>
-      unfold myRev
-      cases ys with
-      | nil=>  simp
-      | cons y ys=>
-        simp
-        rw[ih]
-        unfold myRev
-        simp
-        cases ys with
-        | nil=> unfold myRev; simp
-        | cons z zs =>
-          simp
-          unfold myRev
-          simp
+      simp[myRev]
+      rw[ih]
+      simp
 
 
 
 -- Main Theorem (Phase 2, Task 1)
 theorem myRev_myRev {α : Type} (xs : List α) :
     myRev (myRev xs) = xs := by
-  sorry
+  induction xs with
+  | nil => simp[myRev]
+  | cons x xy ih =>
+    simp[myRev]
+    rw[myRev_append,ih]
+    simp[myRev]
