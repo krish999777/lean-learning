@@ -1,31 +1,42 @@
-------------------------------------------------------------
--- YOUR 3 DRILLS (Finish these and Chapter 5 is DONE)
-------------------------------------------------------------
+-- Rev.lean
 
--- Drill 1: Case-split on a Bool (no `simp` — use `cases`, `·`, and `rfl`)
-example (b : Bool) : (!(!b)) = b := by
-  cases b
-  rfl
-  rfl
+-- Recursive list reversal (`{α : Type}` means Lean infers the element type automatically)
+def myRev {α : Type} : List α → List α
+  | [] => []
+  | x :: xs => myRev xs ++ [x]
 
--- Drill 2: Use `unfold`, `split`, `·`, `rfl`, and `contradiction`
--- Watch the Infoview carefully — the impossible branch is NOT in the same spot as maxNat.
-def minNat (a b : Nat) : Nat :=
-  if a ≤ b then a else b
+-- Verify it computes as expected
+#eval myRev [1, 2, 3, 4]
 
-example (a b : Nat) (h : ¬(a ≤ b)) : minNat a b = b := by
-  unfold minNat
-  split
-  contradiction
-  rfl
+-- Helper lemma: MUST be proved first.
+-- Why? When proving `myRev (myRev (x :: xs))`, unfolding gives `myRev (myRev xs ++ [x])`.
+-- You cannot apply `ih` until you know how `myRev` distributes over `++`.
+theorem myRev_append {α : Type} (xs ys : List α) :
+    myRev (xs ++ ys) = myRev ys ++ myRev xs := by
+    induction xs with
+    | nil =>
+      simp
+      unfold myRev
+      rfl
+    | cons x xs ih=>
+      unfold myRev
+      cases ys with
+      | nil=>  simp
+      | cons y ys=>
+        simp
+        rw[ih]
+        unfold myRev
+        simp
+        cases ys with
+        | nil=> unfold myRev; simp
+        | cons z zs =>
+          simp
+          unfold myRev
+          simp
 
--- Drill 3: Your first real induction proof (no `simp` — prove it with `induction` and `rw`)
--- Built-in lemma you can rewrite with: `Nat.add_succ` says `a + (b + 1) = (a + b) + 1`.
--- Skeleton:
---   induction n with
---   | zero => ...
---   | succ k ih => ...
-example (n : Nat) : 0 + n = n := by
-  induction n with
-  | zero=>rw[Nat.add_zero]
-  | succ k ih => rw[Nat.add_succ, ih]
+
+
+-- Main Theorem (Phase 2, Task 1)
+theorem myRev_myRev {α : Type} (xs : List α) :
+    myRev (myRev xs) = xs := by
+  sorry
