@@ -5,13 +5,8 @@ inductive Sorted: List Nat → Prop where
   x ≤ y → Sorted (y :: ys) → Sorted (x :: y :: ys)
 
 
-example: Sorted [1,2,3,4,4]:= by
-  apply Sorted.cons
-  omega
-  apply Sorted.cons
-  omega
-  apply Sorted.cons
-  omega
-  apply Sorted.cons
-  omega
-  apply Sorted.single
+def insert (x:Nat):List Nat→List Nat
+  | []=>[x]
+  | y::ys=> if x<=y then x::y::ys else y::insert x ys
+
+  
