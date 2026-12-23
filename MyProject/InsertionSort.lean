@@ -62,3 +62,20 @@ theorem insertionSort_sorted (xs : List Nat) :
       simp only [insertionSort]
       apply myInsert_sorted
       exact ih
+
+def countElem (v : Nat) : List Nat → Nat
+  | [] => 0
+  | x :: xs => (if x = v then 1 else 0) + countElem v xs
+
+
+
+theorem countElem_insert (v x : Nat) (xs : List Nat) :
+    countElem v (myInsert x xs) = (if x = v then 1 else 0) + countElem v xs := by
+    induction xs with
+    | nil => simp only [myInsert,countElem]
+    | cons y ys ih=>
+     simp only [countElem, myInsert]
+     split
+     · simp only [countElem]
+     · simp only [countElem]
+       omega
