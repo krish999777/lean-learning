@@ -79,3 +79,13 @@ theorem countElem_insert (v x : Nat) (xs : List Nat) :
      · simp only [countElem]
      · simp only [countElem]
        omega
+
+-- Short `induction xs with`, using `countElem_insert` and `ih`
+theorem insertionSort_count (v : Nat) (xs : List Nat) :
+    countElem v (insertionSort xs) = countElem v xs := by
+  induction xs with
+  | nil => simp only [insertionSort]
+  | cons y ys ih =>
+    simp only [countElem,insertionSort]
+    rw[←ih]
+    apply countElem_insert
