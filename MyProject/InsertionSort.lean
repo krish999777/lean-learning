@@ -53,4 +53,12 @@ theorem myInsert_sorted (x : Nat) (xs : List Nat) (h : Sorted xs) :
         rename_i hxz
         simp only [myInsert,ite_eq_right hxz] at ih
         exact ih
-      
+
+theorem insertionSort_sorted (xs : List Nat) :
+    Sorted (insertionSort xs) := by
+    induction xs with
+    | nil => simp only [insertionSort,Sorted.nil]
+    | cons y ys ih =>
+      simp only [insertionSort]
+      apply myInsert_sorted
+      exact ih
