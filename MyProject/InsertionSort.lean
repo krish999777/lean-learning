@@ -16,3 +16,41 @@ def insertionSort : List Nat → List Nat
 
 #eval insertionSort [4, 2, 5, 1, 3]
 
+theorem myInsert_sorted (x : Nat) (xs : List Nat) (h : Sorted xs) :
+    Sorted (myInsert x xs) := by
+  induction h with
+  | nil =>
+    simp only [myInsert]
+    apply Sorted.single
+  | single y =>
+    simp only [myInsert]
+    split
+    · rename_i h
+      apply Sorted.cons
+      exact h
+      apply Sorted.single
+    · rename_i h
+      apply Sorted.cons
+      omega
+      apply Sorted.single
+
+  | cons y z zs hyz hzs ih =>
+    simp only [myInsert]
+    split
+    · apply Sorted.cons
+      omega
+      apply Sorted.cons
+      exact hyz
+      exact hzs
+    · split
+      · apply Sorted.cons
+        omega
+        apply Sorted.cons
+        omega
+        exact hzs
+      · apply Sorted.cons
+        omega
+        rename_i hxz
+        simp only [myInsert,ite_eq_right hxz] at ih
+        exact ih
+      
