@@ -80,7 +80,6 @@ theorem countElem_insert (v x : Nat) (xs : List Nat) :
      · simp only [countElem]
        omega
 
--- Short `induction xs with`, using `countElem_insert` and `ih`
 theorem insertionSort_count (v : Nat) (xs : List Nat) :
     countElem v (insertionSort xs) = countElem v xs := by
   induction xs with
@@ -89,3 +88,11 @@ theorem insertionSort_count (v : Nat) (xs : List Nat) :
     simp only [countElem,insertionSort]
     rw[←ih]
     apply countElem_insert
+
+
+theorem insertionSort_correct (xs : List Nat) :
+    Sorted (insertionSort xs) ∧ ∀ v, countElem v (insertionSort xs) = countElem v xs := by
+    and_intros
+    · apply insertionSort_sorted
+    · intro n
+      apply insertionSort_count
